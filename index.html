@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora | Artificial Intelligence</title>
+    <style>
+        /* --- NEXORA AI THEME VARIABLES --- */
+        :root {
+            /* Backgrounds */
+            --bg-black: #050505;
+            --bg-panel: #0a0a0f;
+            --bg-card: #13131f;
+
+            /* Text */
+            --text-white: #ffffff;
+            --text-muted: #a0a0b0;
+
+            /* AI Accents */
+            --neon-cyan: #00bcd4;    /* Logic / Data */
+            --neon-purple: #d500f9;  /* Creative / Generative */
+            --neon-green: #00e676;   /* Success / Safe */
+            --neon-red: #ff1744;     /* Danger / Disadvantage */
+            --border-color: #2c2c3a;
+
+            /* Fonts */
+            --font-mono: 'Courier New', Courier, monospace;
+            --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* --- RESET --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 { color: var(--text-white); margin-bottom: 1rem; font-weight: 700; }
+        h1 { font-size: 3.5rem; letter-spacing: -1px; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { 
+            font-size: 2rem; 
+            margin-bottom: 30px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-top: 80px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            border-left: 5px solid var(--neon-cyan);
+            padding-left: 15px;
+        }
+        h3 { font-size: 1.5rem; margin-top: 30px; color: var(--neon-purple); }
+        h4 { font-size: 1.2rem; margin-top: 20px; color: #ddd; }
+        p { margin-bottom: 15px; font-size: 1.05rem; }
+        ul { margin-left: 20px; margin-bottom: 20px; }
+        li { margin-bottom: 8px; }
+
+        /* --- LAYOUT --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 25px; }
+        section { padding: 60px 0; border-bottom: 1px solid #1f1f2e; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(5, 5, 5, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        .nexora-logo { font-family: var(--font-mono); font-weight: bold; font-size: 1.2rem; color: #fff; display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a { font-size: 0.9rem; color: var(--text-muted); text-decoration: none; transition: 0.3s; text-transform: uppercase; font-size: 0.8rem; }
+        .nav-links a:hover { color: var(--neon-cyan); text-shadow: 0 0 5px var(--neon-cyan); }
+
+        /* --- HERO --- */
+        #intro { 
+            text-align: center; 
+            padding: 150px 20px; 
+            /* Neural Network Grid Background */
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(0, 188, 212, 0.1) 0%, transparent 50%),
+                linear-gradient(rgba(5,5,5,0.9), rgba(5,5,5,0.9)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232c2c3a' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: var(--font-mono);
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 20px var(--neon-cyan); }
+
+        /* --- CARDS & VISUALS --- */
+        .card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--neon-purple); }
+
+        .visual-box {
+            width: 100%;
+            height: 200px;
+            background: #000;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+        svg { width: 100px; height: 100px; }
+
+        /* --- PROS/CONS --- */
+        .pros-cons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .list-box { padding: 20px; border-radius: 8px; }
+        .pros { background: rgba(0, 230, 118, 0.05); border-left: 4px solid var(--neon-green); }
+        .cons { background: rgba(255, 23, 68, 0.05); border-left: 4px solid var(--neon-red); }
+
+        /* --- PROMPTING SECTION --- */
+        .prompt-example {
+            background: #000;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            font-family: var(--font-mono);
+            margin-bottom: 20px;
+        }
+        .prompt-label { font-size: 0.8rem; color: var(--neon-purple); margin-bottom: 5px; display: block; }
+        .prompt-bad { color: var(--neon-red); opacity: 0.7; }
+        .prompt-good { color: var(--neon-green); }
+        .cursor { display: inline-block; width: 8px; height: 15px; background: var(--neon-cyan); animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* --- TOOLS --- */
+        .tool-icon { font-size: 2rem; margin-bottom: 15px; display: block; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; background: #333; color: #fff; margin-bottom: 10px; }
+        .badge.text { color: var(--neon-purple); }
+        .badge.code { color: var(--neon-cyan); }
+
+        /* --- QUIZ --- */
+        .quiz-section { background: linear-gradient(180deg, var(--bg-black) 0%, #0f0a1a 100%); }
+        .quiz-box {
+            background: var(--bg-card);
+            padding: 40px;
+            border: 1px solid var(--neon-purple);
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .q-item { margin-bottom: 25px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        .q-item h4 { color: var(--text-white); margin-bottom: 15px; }
+        .options label {
+            display: block;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            cursor: pointer;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            transition: 0.2s;
+        }
+        .options label:hover { background: rgba(213, 0, 249, 0.1); }
+        .options input { margin-right: 10px; accent-color: var(--neon-purple); }
+        #quiz-result { margin-top: 20px; text-align: center; font-weight: bold; padding: 15px; border-radius: 5px; display: none; }
+
+        /* --- FOOTER --- */
+        footer { background: #000; padding: 60px 0; border-top: 1px solid #222; text-align: center; }
+        .footer-logo { margin-bottom: 20px; justify-content: center; display: flex; align-items: center; gap: 10px; color: #fff; font-weight: bold; font-family: var(--font-mono); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .grid-2, .grid-3, .pros-cons-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-inner">
+            <a href="#" class="nexora-logo">
+                <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 5 L93 27.5 V72.5 L50 95 L7 72.5 V27.5 L50 5Z" fill="none" stroke="#d500f9" stroke-width="10"/>
+                    <circle cx="50" cy="50" r="10" fill="#00bcd4"/>
+                </svg>
+                NEXORA AI
+            </a>
+            <ul class="nav-links">
+                <li><a href="#types">Types</a></li>
+                <li><a href="#characteristics">Characteristics</a></li>
+                <li><a href="#prompts">Prompts</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 1. INTRO -->
+    <section id="intro">
+        <div class="container">
+            <h1>Artificial Intelligence</h1>
+            <p style="max-width: 700px; margin: 0 auto 30px auto; font-size: 1.2rem; color: #ccc;">
+                The simulation of human intelligence processes by machines, especially computer systems. These processes include learning, reasoning, and self-correction.
+            </p>
+            <a href="#types" class="btn">Initialize Neural Net</a>
+        </div>
+    </section>
+
+    <!-- 2. TYPES OF AI & ADVANTAGES/DISADVANTAGES -->
+    <section id="types">
+        <div class="container">
+            <h2>2. Types of AI</h2>
+            <p>AI is generally categorized into three levels based on capability:</p>
+            
+            <div class="grid-3">
+                <div class="card">
+                    <div class="visual-box">
+                        <svg viewBox="0 0 100 100">
+                            <rect x="30" y="20" width="40" height="60" fill="none" stroke="#00bcd4" stroke-width="4"/>
+                            <circle cx="50" cy="40" r="10" fill="#00bcd4"/>
+                            <rect x="40" y="55" width="20" height="20" fill="#00bcd4"/>
+                        </svg>
+                    </div>
+                    <h4>Artificial Narrow Intelligence (ANI)</h4>
+                    <p style="font-size: 0.9rem;">Also known as "Weak AI". It is designed to perform a specific task.</p>
+                    <p><strong>Examples:</strong> Siri, Alexa, Chess playing bots, Spam filters.</p>
+                </div>
+                <div class="card">
+                    <div class="visual-box">
+                        <svg viewBox="0 0 100 100">
+                            <path d="M50 20 L80 40 L80 70 L50 90 L20 70 L20 40 Z" fill="none" stroke="#d500f9" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="15" fill="#d500f9" opacity="0.5"/>
+                            <circle cx="50" cy="50" r="5" fill="#fff"/>
+                        </svg>
+                    </div>
+                    <h4>Artificial General Intelligence (AGI)</h4>
+                    <p style="font-size: 0.9rem;">Also known as "Strong AI". A machine with the ability to understand, learn, and apply knowledge across a wide variety of tasks, just like a human.</p>
+                    <p><strong>Status:</strong> Theoretical / Research Phase.</p>
+                </div>
+                <div class="card">
+                    <div class="visual-box">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="#00e676" stroke-width="4" stroke-dasharray="10,5"/>
+                            <path d="M30 50 L70 50 M50 30 L50 70" stroke="#00e676" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <h4>Artificial Super Intelligence (ASI)</h4>
+                    <p style="font-size: 0.9rem;">A hypothetical AI that surpasses human intellect in all aspects. It can innovate and solve problems humans cannot comprehend.</p>
+                    <p><strong>Status:</strong> Futuristic / Sci-Fi.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 50px; color: #fff;">Advantages vs. Disadvantages</h3>
+            <div class="pros-cons-grid">
+                <div class="list-box pros">
+                    <h4 class="text-green">Advantages ✅</h4>
+                    <ul>
+                        <li><strong>Efficiency:</strong> Can work 24/7 without fatigue.</li>
+                        <li><strong>Accuracy:</strong> Reduces human error in calculations.</li>
+                        <li><strong>Automation:</strong> Handles repetitive tasks (data entry, assembly lines).</li>
+                        <li><strong>24/7 Availability:</strong> Digital assistants are always ready to help.</li>
+                    </ul>
+                </div>
+                <div class="list-box cons">
+                    <h4 class="text-red">Disadvantages ❌</h4>
+                    <ul>
+                        <li><strong>Job Loss:</strong> Automation replaces human labor in some sectors.</li>
+                        <li><strong>Cost:</strong> High initial setup and maintenance costs.</li>
+                        <li><strong>No Ethics:</strong> Machines lack moral compass and emotional understanding.</li>
+                        <li><strong>Dependency:</strong> Humans may become overly reliant on AI.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CHARACTERISTICS -->
+    <section id="characteristics">
+        <div class="container">
+            <h2>3. Characteristics</h2>
+            <p>What makes AI different from traditional computer programs?</p>
+            <div class="grid-3">
+                <div class="card" style="border-left: 4px solid var(--neon-cyan);">
+                    <h4>Learning</h4>
+                    <p>AI acquires information and rules for using that information (Machine Learning). It improves its performance over time with more data.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--neon-cyan);">
+                    <h4>Reasoning</h4>
+                    <p>AI can use rules to reach approximate or definite conclusions. It can deduce new information from existing facts.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--neon-cyan);">
+                    <h4>Problem Solving</h4>
+                    <p>AI can solve complex problems by breaking them down into smaller sub-problems and finding optimal solutions.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--neon-cyan);">
+                    <h4>Perception</h4>
+                    <p>Using sensors (cameras, microphones), AI can interpret the world (Computer Vision, Speech Recognition).</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--neon-cyan);">
+                    <h4>Linguistic Intelligence</h4>
+                    <p>The ability to understand and generate human language (NLP - Natural Language Processing).</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--neon-cyan);">
+                    <h4>Adaptability</h4>
+                    <p>AI can adjust to new inputs and perform tasks without explicit instructions for every specific case.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. HOW TO WRITE PROMPT -->
+    <section id="prompts">
+        <div class="container">
+            <h2>4. How to Write a Prompt</h2>
+            <p>Prompt Engineering is the art of talking to an AI to get the best result. A good prompt includes <strong>Context</strong>, <strong>Task</strong>, and <strong>Format</strong>.</p>
+
+            <div class="grid-2">
+                <!-- The "Bad" Example -->
+                <div class="prompt-example">
+                    <span class="prompt-label">❌ BAD PROMPT</span>
+                    <span class="prompt-bad">> Write a blog post.<span class="cursor"></span></span>
+                </div>
+
+                <!-- The "Good" Example -->
+                <div class="prompt-example">
+                    <span class="prompt-label">✅ GOOD PROMPT</span>
+                    <span class="prompt-good">> Act as a tech blogger. Write a 500-word blog post about the benefits of AI in healthcare. Use a professional tone and include a conclusion paragraph.<span class="cursor"></span></span>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 30px; background: #0f0f1a;">
+                <h3 style="color: var(--neon-cyan); margin-top: 0;">The Formula:</h3>
+                <ol>
+                    <li><strong>Persona:</strong> "Act as a teacher / coder / poet..."</li>
+                    <li><strong>Task:</strong> "Explain X / Write code for Y / Summarize Z..."</li>
+                    <li><strong>Context:</strong> "For a 10-year-old audience / In Python language..."</li>
+                    <li><strong>Format:</strong> "As a bulleted list / In a table / JSON format..."</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SOME IMPORTANT AI TOOLS AND HOW TO USE IT -->
+    <section id="tools">
+        <div class="container">
+            <h2>5. Important AI Tools</h2>
+            <div class="grid-3">
+                
+                <!-- ChatGPT -->
+                <div class="card">
+                    <span class="tool-icon">💬</span>
+                    <span class="badge text">Generative Text</span>
+                    <h4>ChatGPT (OpenAI)</h4>
+                    <p>A conversational AI that can answer questions, write code, and create content.</p>
+                    <p><strong>How to use:</strong> Go to chat.openai.com. Type a natural language question or request.</p>
+                </div>
+
+                <!-- Midjourney -->
+                <div class="card">
+                    <span class="tool-icon">🎨</span>
+                    <span class="badge text">Generative Image</span>
+                    <h4>Midjourney</h4>
+                    <p>An AI program that creates images from textual descriptions.</p>
+                    <p><strong>How to use:</strong> Join Discord, type `/imagine` followed by your prompt (e.g., "a cyberpunk cat in neon rain").</p>
+                </div>
+
+                <!-- GitHub Copilot -->
+                <div class="card">
+                    <span class="tool-icon">👨‍💻</span>
+                    <span class="badge code">Coding Assistant</span>
+                    <h4>GitHub Copilot</h4>
+                    <p>An AI pair programmer that suggests code and functions in real-time.</p>
+                    <p><strong>How to use:</strong> Install the extension in VS Code. Start writing a comment, and it will suggest code.</p>
+                </div>
+
+                <!-- Notion AI -->
+                <div class="card">
+                    <span class="tool-icon">📝</span>
+                    <span class="badge text">Productivity</span>
+                    <h4>Notion AI</h4>
+                    <p>Integrated AI that helps summarize meeting notes, write emails, and organize thoughts.</p>
+                    <p><strong>How to use:</strong> Highlight text in Notion and click "Ask AI" to summarize or expand.</p>
+                </div>
+
+                <!-- Grammarly -->
+                <div class="card">
+                    <span class="tool-icon">✍️</span>
+                    <span class="badge text">Writing</span>
+                    <h4>Grammarly</h4>
+                    <p>Uses AI to check grammar, spelling, tone, and clarity in writing.</p>
+                    <p><strong>How to use:</strong> Install the browser extension. It will automatically underline errors and suggest fixes.</p>
+                </div>
+
+                <!-- DALL-E -->
+                <div class="card">
+                    <span class="tool-icon">🖼️</span>
+                    <span class="badge text">Generative Image</span>
+                    <h4>DALL-E 3</h4>
+                    <p>OpenAI's image generation model integrated into ChatGPT.</p>
+                    <p><strong>How to use:</strong> In ChatGPT Plus, simply type "Create an image of..." and it generates it instantly.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. QUIZ -->
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <h2 style="text-align: center;">6. AI Knowledge Check</h2>
+            <div class="quiz-box">
+                <form id="aiQuiz">
+                    <div class="q-item">
+                        <h4>1. What does ANI stand for?</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q1" value="wrong"> Artificial New Intelligence</label>
+                            <label><input type="radio" name="q1" value="correct"> Artificial Narrow Intelligence</label>
+                            <label><input type="radio" name="q1" value="wrong"> Actual Neural Intelligence</label>
+                        </div>
+                    </div>
+                    <div class="q-item">
+                        <h4>2. Which is NOT a characteristic of AI?</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q2" value="wrong"> Learning</label>
+                            <label><input type="radio" name="q2" value="correct"> Biological Emotion</label>
+                            <label><input type="radio" name="q2" value="wrong"> Problem Solving</label>
+                        </div>
+                    </div>
+                    <div class="q-item">
+                        <h4>3. What is the first step in writing a good prompt?</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q3" value="correct"> Defining the Persona/Role</label>
+                            <label><input type="radio" name="q3" value="wrong"> Asking for money</label>
+                            <label><input type="radio" name="q3" value="wrong"> Typing random keys</label>
+                        </div>
+                    </div>
+                    <div class="q-item">
+                        <h4>4. Which tool is best for generating code suggestions?</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q4" value="correct"> GitHub Copilot</label>
+                            <label><input type="radio" name="q4" value="wrong"> Midjourney</label>
+                            <label><input type="radio" name="q4" value="wrong"> Grammarly</label>
+                        </div>
+                    </div>
+                    <div class="q-item">
+                        <h4>5. What is a major disadvantage of AI?</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q5" value="wrong"> It is too fast</label>
+                            <label><input type="radio" name="q5" value="correct"> Job displacement due to automation</label>
+                            <label><input type="radio" name="q5" value="wrong"> It is too accurate</label>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button type="button" class="btn" onclick="checkQuiz()">Submit Answers</button>
+                    </div>
+                    <div id="quiz-result"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 5 L93 27.5 V72.5 L50 95 L7 72.5 V27.5 L50 5Z" fill="none" stroke="#d500f9" stroke-width="10"/>
+                    <circle cx="50" cy="50" r="10" fill="#00bcd4"/>
+                </svg>
+                NEXORA AI
+            </div>
+            <p style="font-size: 0.9rem; color: #555;">&copy; 2023 Nexora Neural Systems. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function checkQuiz() {
+            const resultDiv = document.getElementById('quiz-result');
+            let score = 0;
+            const total = 5;
+            let answered = 0;
+
+            const answers = {
+                q1: 'correct',
+                q2: 'correct',
+                q3: 'correct',
+                q4: 'correct',
+                q5: 'correct'
+            };
+
+            for (let q in answers) {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected) {
+                    answered++;
+                    if (selected.value === answers[q]) {
+                        score++;
+                    }
+                }
+            }
+
+            if (answered < total) {
+                resultDiv.style.display = 'block';
+                resultDiv.style.background = '#333';
+                resultDiv.style.color = '#fff';
+                resultDiv.innerText = `Please answer all ${total} questions.`;
+                return;
+            }
+
+            resultDiv.style.display = 'block';
+            if (score === total) {
+                resultDiv.style.background = 'var(--neon-purple)';
+                resultDiv.style.color = '#fff';
+                resultDiv.innerHTML = `PROCESSING COMPLETE.<br>Score: ${score}/${total}`;
+            } else {
+                resultDiv.style.background = '#ff1744';
+                resultDiv.style.color = '#fff';
+                resultDiv.innerHTML = `ERROR IN LOGIC.<br>Score: ${score}/${total}. Try again.`;
+            }
+        }
+    </script>
+</body>
+</html>
